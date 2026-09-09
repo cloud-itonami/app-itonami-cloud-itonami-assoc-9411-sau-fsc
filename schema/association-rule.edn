@@ -1,9 +1,17 @@
 ;; schema/association-rule.edn — DataScript schema for `association.facts`
 ;; (ADR-2607141700). Identical shape to the sibling
-;; cloud-itonami-assoc-6419-jpn-zenginkyo / -6419-deu-bankenverband /
-;; -6419-fra-fbf / -6419-aus-aba / -6419-are-ubf / -6419-vnm-vnba /
-;; -6419-phl-bap / -6419-esp-aeb / -6419-tur-tbb / -6419-nga-cibn /
-;; -2910-deu-vda / -2910-gbr-smmt / -5010-nor-rederiforbundet / ... files.
+;; cloud-itonami-assoc-9411-gbr-cbi / -9411-aut-wko / -9411-irl-ibec /
+;; -9411-nzl-businessnz / -9411-cze-spcr / -9411-ind-cii / -9411-zaf-busa /
+;; -6419-jpn-zenginkyo / -6419-deu-bankenverband / -6419-fra-fbf /
+;; -6419-aus-aba / -6419-are-ubf / -6419-vnm-vnba / -6419-phl-bap /
+;; -6419-esp-aeb / -6419-tur-tbb / -6419-nga-cibn / -2910-deu-vda /
+;; -2910-gbr-smmt / -5010-nor-rederiforbundet / ... files.
+;;
+;; :source-article, :source-quote, :date-precision and :date-unknown-because
+;; are the provenance half of an entry, and are what
+;; scripts/verify-catalog.cljs checks. They are not decoration: reachability is
+;; not support, so an entry records the span its claim rests on, and an entry
+;; the source does not date says so out loud instead of being quietly undated.
 
 {:association-rule/id {:db/unique :db.unique/identity}
  :association-rule/title {}
@@ -13,7 +21,11 @@
  :association-rule/kind {:db/index true}
  :association-rule/url {}
  :association-rule/url-provenance {:db/index true}
+ :association-rule/source-article {}
+ :association-rule/source-quote {}
  :association-rule/established-date {}
  :association-rule/last-revised-date {}
+ :association-rule/date-precision {:db/index true}
+ :association-rule/date-unknown-because {:db/index true}
  :association-rule/retrieved-at {}
  :association-rule/topic {:db/cardinality :db.cardinality/many :db/index true}}
