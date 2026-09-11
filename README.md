@@ -17,10 +17,10 @@ compliance-fact family (ADR-2607141700,
 ## Checking it
 
 ```bash
-nbb scripts/verify-catalog.cljs          # structural, offline
-nbb scripts/verify-catalog.cljs --live   # fetch every source, require every span
-nbb scripts/gen-kotoba-port.cljs --check # the .kotoba port matches the data
-clojure -M:test                          # .cljc and .kotoba, field by field
+kbb --backend sci scripts/verify-catalog.cljk          # structural, offline
+kbb --backend sci scripts/verify-catalog.cljk --live   # fetch every source, require every span
+kbb --backend sci scripts/gen-kotoba-port.cljk --check # the .kotoba port matches the data
+kbb -M:test                          # .cljc and .kotoba, field by field
 ```
 
 `--live` does not ask whether a citation resolves. It asks whether the

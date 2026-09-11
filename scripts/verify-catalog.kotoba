@@ -1,15 +1,15 @@
-#!/usr/bin/env nbb
+#!/usr/bin/env kbb
 ;; scripts/verify-catalog.cljs — check the FSC catalog against its own sources.
 ;;
-;;   nbb scripts/verify-catalog.cljs            structural only (offline)
-;;   nbb scripts/verify-catalog.cljs --live     also fetch every :url and require
+;;   kbb --backend sci scripts/verify-catalog.cljk            structural only (offline)
+;;   kbb --backend sci scripts/verify-catalog.cljk --live     also fetch every :url and require
 ;;                                              every :source-quote to be in it
 ;;
 ;; Ported from cloud-itonami-assoc-9411-gbr-cbi, with three changes, each of
 ;; which was measured here rather than assumed:
 ;;
 ;;   1. `clojure.string`, not `kotoba.lang.text`. The sibling README documents
-;;      `nbb scripts/verify-catalog.cljs`, and that command does not run: nbb
+;;      `kbb --backend sci scripts/verify-catalog.cljk`, and that command does not run: nbb
 ;;      exits with "Could not find namespace: kotoba.lang.text", because no
 ;;      file in those repos puts it on the classpath. A gate whose documented
 ;;      invocation cannot start is not a weaker gate, it is no gate -- and it
@@ -23,7 +23,7 @@
 ;;      widens the haystack, so it can only turn a fabricated citation into a
 ;;      passing one -- never the reverse, which is why nothing had noticed.
 ;;
-;;   3. The data path must end in `.edn`. `nbb --classpath DIR script.cljs`
+;;   3. The data path must end in `.edn`. `kbb --backend sci --classpath DIR script.cljs`
 ;;      leaves DIR in process.argv as a bare word, and the sibling's "first
 ;;      argument that does not start with --" then reads DIR as the catalog and
 ;;      REFUSES with EISDIR. Refusing because of how you were invoked reads
