@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FscRegulatoryRule } from './FscRegulatoryRule.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Assoc9411SauFscSchemeEntry } from './Assoc9411SauFscSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceObligation {
+export namespace Assoc9411SauFscReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadlineDays'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'lastAuditDate'
-    | 'obligationDescription'
-    | 'obligationId'
-    | 'penaltyAmountSar'
-    | 'ruleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditEntry: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly sourceRule: $SingleLinkAccessor<FscRegulatoryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411SauFscSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'DeadlineDays'
-     */
-    readonly deadlineDays: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +70,39 @@ export namespace ComplianceObligation {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastAuditDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ObligationDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly obligationDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'RootCid'
      */
-    readonly obligationId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PenaltyAmountSar'
+     *   display name: 'SchemeEntryId'
      */
-    readonly penaltyAmountSar: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace ComplianceObligation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceObligation, ComplianceObligation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411SauFscReceipt, Assoc9411SauFscReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
-  > = $Osdk.Instance<ComplianceObligation, OPTIONS, K>;
+    K extends keyof Assoc9411SauFscReceipt.Props = keyof Assoc9411SauFscReceipt.Props,
+  > = $Osdk.Instance<Assoc9411SauFscReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceObligation.Props = keyof ComplianceObligation.Props,
+    K extends keyof Assoc9411SauFscReceipt.Props = keyof Assoc9411SauFscReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceObligation extends $ObjectTypeDefinition {
+export interface Assoc9411SauFscReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceObligation';
-  primaryKeyApiName: 'obligationId';
+  apiName: 'Assoc9411SauFscReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceObligation.ObjectSet;
-    props: ComplianceObligation.Props;
-    linksType: ComplianceObligation.Links;
-    strictProps: ComplianceObligation.StrictProps;
-    requiredProps: 'obligationId';
-    apiName: 'ComplianceObligation';
-    description: 'A specific obligation imposed on a member chamber or its constituents under an FSC regulatory rule.';
-    displayName: 'Compliance Obligation';
+    objectSet: Assoc9411SauFscReceipt.ObjectSet;
+    props: Assoc9411SauFscReceipt.Props;
+    linksType: Assoc9411SauFscReceipt.Links;
+    strictProps: Assoc9411SauFscReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411SauFscReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-SAU-FSC.';
+    displayName: 'ASSOC-9411-SAU-FSC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,19 +160,24 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntry: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      sourceRule: $ObjectMetadata.Link<FscRegulatoryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411SauFscSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'obligationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +187,9 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadlineDays'
-       */
-      deadlineDays: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +205,39 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'OntologyVerificationState'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditDate'
+       *   display name: 'ReceiptId'
        */
-      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      obligationDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'RootCid'
        */
-      obligationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PenaltyAmountSar'
+       *   display name: 'SchemeEntryId'
        */
-      penaltyAmountSar: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'StorageBackend'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface ComplianceObligation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceObligation';
+    rid: 'ri.Assoc9411SauFscReceipt';
     status: 'ACTIVE';
-    titleProperty: 'obligationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceObligation = {
+export const Assoc9411SauFscReceipt = {
   type: 'object',
-  apiName: 'ComplianceObligation',
+  apiName: 'Assoc9411SauFscReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'obligationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceObligation',
+    rid: 'ri.Assoc9411SauFscReceipt',
   },
-} satisfies ComplianceObligation & { internalDoNotUseMetadata: { rid: string } } as ComplianceObligation;
+} satisfies Assoc9411SauFscReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411SauFscReceipt;

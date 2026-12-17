@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagRuleRevision {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    changeSummary: {
-      displayName: 'ChangeSummary';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +28,12 @@ export namespace flagRuleRevision {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,40 +53,34 @@ export namespace flagRuleRevision {
       nullable: false;
       type: 'string';
     };
-    isSuperseded: {
-      displayName: 'IsSuperseded';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    publishedBy: {
-      displayName: 'PublishedBy';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    revisionDate: {
-      displayName: 'RevisionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    revisionId: {
-      displayName: 'RevisionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    revisionNumber: {
-      displayName: 'RevisionNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    ruleId: {
-      displayName: 'RuleId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +98,16 @@ export namespace flagRuleRevision {
   };
 
   /**
-   * Marks a prior rule revision as superseded when a new revision is published.
+   * Record a verified crosswalk edge from ASSOC-9411-SAU-FSC.
    */
   export interface Params {
-    readonly changeSummary: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +115,15 @@ export namespace flagRuleRevision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuperseded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedBy?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly revisionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly revisionId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly revisionNumber: ActionParam.PrimitiveType<'integer'>;
-
-    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace flagRuleRevision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a prior rule revision as superseded when a new revision is published.
+     * Record a verified crosswalk edge from ASSOC-9411-SAU-FSC.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagRuleRevision.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagRuleRevision.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a prior rule revision as superseded when a new revision is published.
+ * Record a verified crosswalk edge from ASSOC-9411-SAU-FSC.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} changeSummary
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuperseded]
- * @param {ActionParam.PrimitiveType<"string">} [publishedBy]
- * @param {ActionParam.PrimitiveType<"timestamp">} revisionDate
- * @param {ActionParam.PrimitiveType<"string">} revisionId
- * @param {ActionParam.PrimitiveType<"integer">} revisionNumber
- * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagRuleRevision extends ActionDefinition<flagRuleRevision.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagRuleRevision';
-    description: 'Marks a prior rule revision as superseded when a new revision is published.';
-    displayName: 'Flag Rule Revision';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ASSOC-9411-SAU-FSC.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RuleRevision: {
+      Assoc9411SauFscCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagRuleRevision.ParamsDefinition;
-    rid: 'ri.action.flag-rule-revision';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-rule-revision';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: flagRuleRevision.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'flagRuleRevision';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'flag-rule-revision';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagRuleRevision: flagRuleRevision = {
-  apiName: 'flagRuleRevision',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'flag-rule-revision',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
