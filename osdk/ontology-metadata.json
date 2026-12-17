@@ -1,22 +1,40 @@
 {
   "actionTypes": {
-    "flag-rule-revision": {
-      "apiName": "flag-rule-revision",
-      "description": "Marks a prior rule revision as superseded when a new revision is published.",
-      "displayName": "Flag Rule Revision",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm ASSOC-9411-SAU-FSC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "RuleRevision",
+          "objectTypeApiName": "Assoc9411SauFscSchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "changeSummary": {
+        "canonicalParentScheme": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChangeSummary",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
           "required": true,
           "typeClasses": []
         },
@@ -100,58 +118,49 @@
             }
           }
         },
-        "isSuperseded": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSuperseded",
-          "required": false,
-          "typeClasses": []
-        },
-        "publishedBy": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublishedBy",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "revisionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RevisionDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "revisionId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RevisionId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "revisionNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RevisionNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleId": {
+        "revisionLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleId",
+          "displayName": "RevisionLabel",
           "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -173,26 +182,35 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.flag-rule-revision",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "publish-regulatory-rule": {
-      "apiName": "publish-regulatory-rule",
-      "description": "Publishes a new FSC self-regulatory rule into the catalog and sets it as active.",
-      "displayName": "Publish Regulatory Rule",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from ASSOC-9411-SAU-FSC.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "FscRegulatoryRule",
+          "objectTypeApiName": "Assoc9411SauFscCrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "chamberId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChamberId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
           "required": false,
           "typeClasses": []
         },
@@ -205,13 +223,13 @@
           "required": true,
           "typeClasses": []
         },
-        "effectiveDate": {
+        "crosswalkEdgeId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EffectiveDate",
-          "required": false,
+          "displayName": "CrosswalkEdgeId",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,57 +303,48 @@
             }
           }
         },
-        "isActive": {
+        "mappingRelation": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "revisionCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RevisionCount",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "ruleCategory": {
+        "targetConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleCategory",
+          "displayName": "TargetConceptCode",
           "required": true,
           "typeClasses": []
         },
-        "ruleId": {
+        "targetSchemeCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuleId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleTitleArabic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleTitleArabic",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleTitleEnglish": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleTitleEnglish",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -358,211 +367,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.publish-regulatory-rule",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "record-audit-entry": {
-      "apiName": "record-audit-entry",
-      "description": "Creates an immutable audit ledger entry documenting a compliance verification event.",
-      "displayName": "Record Audit Entry",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a ASSOC-9411-SAU-FSC concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "AuditLedgerEntry",
+          "objectTypeApiName": "Assoc9411SauFscConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "auditDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AuditDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "auditResult": {
+        "canonicalLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditResult",
+          "displayName": "CanonicalLabel",
           "required": true,
           "typeClasses": []
         },
-        "auditorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditorId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
+        "classificationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "ClassificationCode",
           "required": true,
           "typeClasses": []
         },
-        "executionMode": {
+        "conceptNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "findingsCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FindingsCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isFinalized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFinalized",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-audit-entry",
-      "status": "ACTIVE"
-    },
-    "register-member-chamber": {
-      "apiName": "register-member-chamber",
-      "description": "Registers a new Saudi chamber of commerce and industry as a member of the federation.",
-      "displayName": "Register Member Chamber",
-      "operations": [
-        {
-          "objectTypeApiName": "MemberChamber",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "chamberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberId",
-          "required": true,
-          "typeClasses": []
-        },
-        "chamberNameArabic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberNameArabic",
-          "required": true,
-          "typeClasses": []
-        },
-        "chamberNameEnglish": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberNameEnglish",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -646,40 +497,49 @@
             }
           }
         },
-        "isComplianceVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsComplianceVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "memberCount": {
+        "hierarchyDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "MemberCount",
-          "required": false,
+          "displayName": "HierarchyDepth",
+          "required": true,
           "typeClasses": []
         },
-        "memberSince": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MemberSince",
-          "required": false,
-          "typeClasses": []
-        },
-        "regionCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "parentConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParentConceptCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -701,299 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-member-chamber",
-      "status": "ACTIVE"
-    },
-    "verify-chamber-compliance": {
-      "apiName": "verify-chamber-compliance",
-      "description": "Updates a member chamber's compliance verification status based on the latest audit results.",
-      "displayName": "Verify Chamber Compliance",
-      "operations": [
-        {
-          "objectTypeApiName": "MemberChamber",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "chamberId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberId",
-          "required": true,
-          "typeClasses": []
-        },
-        "chamberNameArabic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberNameArabic",
-          "required": true,
-          "typeClasses": []
-        },
-        "chamberNameEnglish": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChamberNameEnglish",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isComplianceVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsComplianceVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "memberCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MemberCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "memberSince": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MemberSince",
-          "required": false,
-          "typeClasses": []
-        },
-        "regionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RegionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.verify-chamber-compliance",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "west-manifest gov/DomainGovernedArtifact (governance-core d735f058): Governance shell carried by every governed artifact: digest of the last validation, execution mode, whether egress was permitted, and governance status. Replaces the per-repo DomainGovernedArtifact copies.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Governance status label of the artifact.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 of the last VALIDATE_ONLY result.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "AuditLedgerEntry": {
+    "Assoc9411SauFscConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,58 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "auditedObligations",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Assoc9411SauFscSchemeEntry.scheme-to-concept-nodes.Assoc9411SauFscConceptNode",
+          "objectTypeApiName": "Assoc9411SauFscSchemeEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "crosswalkEdges",
           "cardinality": "MANY",
-          "displayName": "auditedObligations",
-          "linkTypeRid": "ri.AuditLedgerEntry.audit-verifies-obligation.ComplianceObligation",
-          "objectTypeApiName": "ComplianceObligation",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.Assoc9411SauFscConceptNode.concept-to-crosswalk-edges.Assoc9411SauFscCrosswalkEdge",
+          "objectTypeApiName": "Assoc9411SauFscCrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "AuditLedgerEntry",
+        "apiName": "Assoc9411SauFscConceptNode",
         "datasources": [],
-        "description": "An immutable record of a compliance audit or verification event against an FSC regulatory rule.",
-        "displayName": "Audit Ledger Entry",
+        "description": "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+        "displayName": "ASSOC-9411-SAU-FSC Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "auditDate": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AuditDate",
-            "rid": "ri.AuditLedgerEntry.auditDate",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.Assoc9411SauFscConceptNode.canonicalLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditResult": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditResult",
-            "rid": "ri.AuditLedgerEntry.auditResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Assoc9411SauFscConceptNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditorId": {
+          "classificationCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuditorId",
-            "rid": "ri.AuditLedgerEntry.auditorId",
+            "displayName": "ClassificationCode",
+            "rid": "ri.Assoc9411SauFscConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Assoc9411SauFscConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1065,7 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.AuditLedgerEntry.createdAt",
+            "rid": "ri.Assoc9411SauFscConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1077,19 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.AuditLedgerEntry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.AuditLedgerEntry.entryId",
+            "rid": "ri.Assoc9411SauFscConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1101,19 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.AuditLedgerEntry.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "findingsCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FindingsCount",
-            "rid": "ri.AuditLedgerEntry.findingsCount",
+            "rid": "ri.Assoc9411SauFscConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1125,19 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.AuditLedgerEntry.governanceStatus",
+            "rid": "ri.Assoc9411SauFscConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFinalized": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsFinalized",
-            "rid": "ri.AuditLedgerEntry.isFinalized",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.Assoc9411SauFscConceptNode.hierarchyDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Assoc9411SauFscConceptNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentConceptCode",
+            "rid": "ri.Assoc9411SauFscConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Assoc9411SauFscConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Assoc9411SauFscConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1149,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.AuditLedgerEntry.updatedAt",
+            "rid": "ri.Assoc9411SauFscConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1161,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.AuditLedgerEntry.validationDigest",
+            "rid": "ri.Assoc9411SauFscConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1169,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.AuditLedgerEntry",
+        "rid": "ri.Assoc9411SauFscConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ComplianceObligation": {
+    "Assoc9411SauFscCrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1187,56 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRule",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "sourceRule",
-          "foreignKeyPropertyApiName": "ruleId",
-          "linkTypeRid": "ri.FscRegulatoryRule.rule-imposes-obligation.ComplianceObligation",
-          "objectTypeApiName": "FscRegulatoryRule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "auditEntry",
-          "cardinality": "ONE",
-          "displayName": "auditEntry",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.AuditLedgerEntry.audit-verifies-obligation.ComplianceObligation",
-          "objectTypeApiName": "AuditLedgerEntry",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.Assoc9411SauFscConceptNode.concept-to-crosswalk-edges.Assoc9411SauFscCrosswalkEdge",
+          "objectTypeApiName": "Assoc9411SauFscConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ComplianceObligation",
+        "apiName": "Assoc9411SauFscCrosswalkEdge",
         "datasources": [],
-        "description": "A specific obligation imposed on a member chamber or its constituents under an FSC regulatory rule.",
-        "displayName": "Compliance Obligation",
+        "description": "Deterministic typed crosswalk link connecting ASSOC-9411-SAU-FSC concepts to external registries.",
+        "displayName": "ASSOC-9411-SAU-FSC Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "obligationId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ComplianceObligation.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadlineDays": {
+          "conceptNodeId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "DeadlineDays",
-            "rid": "ri.ComplianceObligation.deadlineDays",
+            "displayName": "ConceptNodeId",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crosswalkEdgeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1248,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ComplianceObligation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.ComplianceObligation.entryId",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1272,7 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ComplianceObligation.executionMode",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1284,79 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ComplianceObligation.governanceStatus",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMandatory": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsMandatory",
-            "rid": "ri.ComplianceObligation.isMandatory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastAuditDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastAuditDate",
-            "rid": "ri.ComplianceObligation.lastAuditDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "obligationDescription": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObligationDescription",
-            "rid": "ri.ComplianceObligation.obligationDescription",
+            "displayName": "MappingRelation",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "obligationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObligationId",
-            "rid": "ri.ComplianceObligation.obligationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "penaltyAmountSar": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PenaltyAmountSar",
-            "rid": "ri.ComplianceObligation.penaltyAmountSar",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.ComplianceObligation.ruleId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1368,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ComplianceObligation.updatedAt",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1380,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ComplianceObligation.validationDigest",
+            "rid": "ri.Assoc9411SauFscCrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1388,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ComplianceObligation",
+        "rid": "ri.Assoc9411SauFscCrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "obligationId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "FscRegulatoryRule": {
+    "Assoc9411SauFscReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1406,51 +1118,35 @@
       },
       "linkTypes": [
         {
-          "apiName": "imposedObligations",
-          "cardinality": "MANY",
-          "displayName": "imposedObligations",
-          "linkTypeRid": "ri.FscRegulatoryRule.rule-imposes-obligation.ComplianceObligation",
-          "objectTypeApiName": "ComplianceObligation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "subjectChamber",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "subjectChamber",
-          "foreignKeyPropertyApiName": "chamberId",
-          "linkTypeRid": "ri.MemberChamber.chamber-subject-to-rule.FscRegulatoryRule",
-          "objectTypeApiName": "MemberChamber",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "revisions",
-          "cardinality": "MANY",
-          "displayName": "revisions",
-          "linkTypeRid": "ri.FscRegulatoryRule.rule-has-revision.RuleRevision",
-          "objectTypeApiName": "RuleRevision",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.Assoc9411SauFscSchemeEntry.scheme-to-receipts.Assoc9411SauFscReceipt",
+          "objectTypeApiName": "Assoc9411SauFscSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "FscRegulatoryRule",
+        "apiName": "Assoc9411SauFscReceipt",
         "datasources": [],
-        "description": "A self-regulatory rule or code of conduct issued by the Federation of Saudi Chambers for member chambers and their constituents.",
-        "displayName": "FSC Regulatory Rule",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-SAU-FSC.",
+        "displayName": "ASSOC-9411-SAU-FSC Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ruleId",
+        "primaryKey": "receiptId",
         "properties": {
-          "chamberId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChamberId",
-            "rid": "ri.FscRegulatoryRule.chamberId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Assoc9411SauFscReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1462,19 +1158,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.FscRegulatoryRule.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveDate",
-            "rid": "ri.FscRegulatoryRule.effectiveDate",
+            "rid": "ri.Assoc9411SauFscReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1486,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.FscRegulatoryRule.egressPermitted",
+            "rid": "ri.Assoc9411SauFscReceipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1498,7 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.FscRegulatoryRule.executionMode",
+            "rid": "ri.Assoc9411SauFscReceipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1510,79 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.FscRegulatoryRule.governanceStatus",
+            "rid": "ri.Assoc9411SauFscReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.FscRegulatoryRule.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revisionCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RevisionCount",
-            "rid": "ri.FscRegulatoryRule.revisionCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleCategory",
-            "rid": "ri.FscRegulatoryRule.ruleCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Assoc9411SauFscReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.FscRegulatoryRule.ruleId",
+            "displayName": "ReceiptId",
+            "rid": "ri.Assoc9411SauFscReceipt.receiptId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleTitleArabic": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleTitleArabic",
-            "rid": "ri.FscRegulatoryRule.ruleTitleArabic",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Assoc9411SauFscReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleTitleEnglish": {
+          "rootCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleTitleEnglish",
-            "rid": "ri.FscRegulatoryRule.ruleTitleEnglish",
+            "displayName": "RootCid",
+            "rid": "ri.Assoc9411SauFscReceipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Assoc9411SauFscReceipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.Assoc9411SauFscReceipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -1594,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.FscRegulatoryRule.updatedAt",
+            "rid": "ri.Assoc9411SauFscReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1606,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.FscRegulatoryRule.validationDigest",
+            "rid": "ri.Assoc9411SauFscReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.Assoc9411SauFscReceipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1614,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.FscRegulatoryRule",
+        "rid": "ri.Assoc9411SauFscReceipt",
         "status": "ACTIVE",
-        "titleProperty": "ruleId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "IscClassification": {
+    "Assoc9411SauFscSchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,35 +1328,84 @@
       },
       "linkTypes": [
         {
-          "apiName": "classifiedChamber",
+          "apiName": "conceptNodes",
+          "cardinality": "MANY",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.Assoc9411SauFscSchemeEntry.scheme-to-concept-nodes.Assoc9411SauFscConceptNode",
+          "objectTypeApiName": "Assoc9411SauFscConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.Assoc9411SauFscSchemeEntry.scheme-to-receipts.Assoc9411SauFscReceipt",
+          "objectTypeApiName": "Assoc9411SauFscReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "classifiedChamber",
-          "foreignKeyPropertyApiName": "chamberId",
-          "linkTypeRid": "ri.MemberChamber.chamber-classified-by.IscClassification",
-          "objectTypeApiName": "MemberChamber",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.assoc9411-sau-fsc-to-repository-anchor.Assoc9411SauFscSchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.assoc9411-sau-fsc-to-canonical-parent.Assoc9411SauFscSchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "IscClassification",
+        "apiName": "Assoc9411SauFscSchemeEntry",
         "datasources": [],
-        "description": "An ISIC (International Standard Industrial Classification) code entry relevant to the FSC member chambers and their business activities.",
-        "displayName": "ISIC Classification",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ASSOC-9411-SAU-FSC).",
+        "displayName": "ASSOC-9411-SAU-FSC Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "isicCode",
+        "primaryKey": "schemeEntryId",
         "properties": {
-          "chamberId": {
+          "canonicalParentScheme": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChamberId",
-            "rid": "ri.IscClassification.chamberId",
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.codebookDigest",
             "status": {
               "type": "active"
             },
@@ -1672,7 +1417,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.IscClassification.createdAt",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1684,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.IscClassification.egressPermitted",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1696,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.IscClassification.executionMode",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1708,67 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.IscClassification.governanceStatus",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.IscClassification.isicCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicDescription": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicDescription",
-            "rid": "ri.IscClassification.isicDescription",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "revisionLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.IscClassification.lastUpdated",
+            "displayName": "RevisionLabel",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedChamberCount": {
+          "schemeCode": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RelatedChamberCount",
-            "rid": "ri.IscClassification.relatedChamberCount",
+            "displayName": "SchemeCode",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.schemeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectorLevel": {
+          "schemeEntryId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SectorLevel",
-            "rid": "ri.IscClassification.sectorLevel",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1780,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.IscClassification.updatedAt",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1792,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.IscClassification.validationDigest",
+            "rid": "ri.Assoc9411SauFscSchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1800,204 +1545,68 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.IscClassification",
+        "rid": "ri.Assoc9411SauFscSchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "isicCode"
+        "titleProperty": "schemeEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "MemberChamber": {
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "applicableRules",
+          "apiName": "assoc9411SauFscGovernedRecords",
           "cardinality": "MANY",
-          "displayName": "applicableRules",
-          "linkTypeRid": "ri.MemberChamber.chamber-subject-to-rule.FscRegulatoryRule",
-          "objectTypeApiName": "FscRegulatoryRule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "isicClassifications",
-          "cardinality": "MANY",
-          "displayName": "isicClassifications",
-          "linkTypeRid": "ri.MemberChamber.chamber-classified-by.IscClassification",
-          "objectTypeApiName": "IscClassification",
+          "displayName": "assoc9411SauFscGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.assoc9411-sau-fsc-to-repository-anchor.Assoc9411SauFscSchemeEntry",
+          "objectTypeApiName": "Assoc9411SauFscSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "MemberChamber",
+        "apiName": "gov.RepositoryAnchor",
         "datasources": [],
-        "description": "A Saudi chamber of commerce and industry that is a constituent member of the Federation of Saudi Chambers.",
-        "displayName": "Member Chamber",
+        "displayName": "Repository Anchor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "chamberId",
+        "primaryKey": "repoId",
         "properties": {
-          "chamberId": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChamberId",
-            "rid": "ri.MemberChamber.chamberId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chamberNameArabic": {
+          "repoId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChamberNameArabic",
-            "rid": "ri.MemberChamber.chamberNameArabic",
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chamberNameEnglish": {
+          "verificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChamberNameEnglish",
-            "rid": "ri.MemberChamber.chamberNameEnglish",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.MemberChamber.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.MemberChamber.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MemberChamber.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.MemberChamber.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isComplianceVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsComplianceVerified",
-            "rid": "ri.MemberChamber.isComplianceVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memberCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MemberCount",
-            "rid": "ri.MemberChamber.memberCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memberSince": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MemberSince",
-            "rid": "ri.MemberChamber.memberSince",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "regionCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RegionCode",
-            "rid": "ri.MemberChamber.regionCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.MemberChamber.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.MemberChamber.validationDigest",
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2005,197 +1614,56 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MemberChamber",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "chamberId"
+        "titleProperty": "repoId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "RuleRevision": {
+    "oac.BunruiTaikeiScheme": {
       "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
+      "implementsInterfaces2": {},
       "linkTypes": [
         {
-          "apiName": "parentRule",
-          "cardinality": "ONE",
-          "displayName": "parentRule",
-          "foreignKeyPropertyApiName": "ruleId",
-          "linkTypeRid": "ri.FscRegulatoryRule.rule-has-revision.RuleRevision",
-          "objectTypeApiName": "FscRegulatoryRule",
+          "apiName": "assoc9411SauFscSchemeItems",
+          "cardinality": "MANY",
+          "displayName": "assoc9411SauFscSchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.assoc9411-sau-fsc-to-canonical-parent.Assoc9411SauFscSchemeEntry",
+          "objectTypeApiName": "Assoc9411SauFscSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "RuleRevision",
+        "apiName": "oac.BunruiTaikeiScheme",
         "datasources": [],
-        "description": "A specific revision or amendment to an FSC regulatory rule, tracked for version history and audit trail.",
-        "displayName": "Rule Revision",
+        "displayName": "Bunrui Taikei Scheme",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "revisionId",
+        "primaryKey": "schemeId",
         "properties": {
-          "changeSummary": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChangeSummary",
-            "rid": "ri.RuleRevision.changeSummary",
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.RuleRevision.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.RuleRevision.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
+          "schemeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.RuleRevision.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.RuleRevision.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isSuperseded": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSuperseded",
-            "rid": "ri.RuleRevision.isSuperseded",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publishedBy": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublishedBy",
-            "rid": "ri.RuleRevision.publishedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revisionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RevisionDate",
-            "rid": "ri.RuleRevision.revisionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RevisionId",
-            "rid": "ri.RuleRevision.revisionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "revisionNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RevisionNumber",
-            "rid": "ri.RuleRevision.revisionNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RuleId",
-            "rid": "ri.RuleRevision.ruleId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.RuleRevision.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.RuleRevision.validationDigest",
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
             "status": {
               "type": "active"
             },
@@ -2203,59 +1671,55 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.RuleRevision",
+        "rid": "ri.oac.BunruiTaikeiScheme",
         "status": "ACTIVE",
-        "titleProperty": "revisionId"
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiAssoc9411SauFs",
-    "description": "Ontology for tracking the Federation of Saudi Chambers (FSC) industry self-regulatory rules, member chambers, and compliance obligations aligned to ISIC 9411.",
-    "displayName": "FSC Industry Self-Regulatory Rule Catalog",
+    "description": "ASSOC-9411-SAU-FSC: cloud-itonami-assoc-9411-sau-fsc",
+    "displayName": "ASSOC-9411-SAU-FSC Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "True only when a reviewed egress rule allowed external traffic (Green-Cross default is egress-off).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "VALIDATE_ONLY or VALIDATE_AND_EXECUTE.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Governance status label of the artifact.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 of the last VALIDATE_ONLY result.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

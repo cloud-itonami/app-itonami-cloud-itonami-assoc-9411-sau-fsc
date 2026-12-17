@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FscRegulatoryRule } from './FscRegulatoryRule.js';
-import type { IscClassification } from './IscClassification.js';
+import type { Assoc9411SauFscConceptNode } from './Assoc9411SauFscConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberChamber {
+export namespace Assoc9411SauFscCrosswalkEdge {
   export type PropertyKeys =
-    | 'chamberId'
-    | 'chamberNameArabic'
-    | 'chamberNameEnglish'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplianceVerified'
-    | 'memberCount'
-    | 'memberSince'
-    | 'regionCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableRules: FscRegulatoryRule.ObjectSet;
-    readonly isicClassifications: IscClassification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411SauFscConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChamberId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chamberId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChamberNameArabic'
+     *   display name: 'ConceptNodeId'
      */
-    readonly chamberNameArabic: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChamberNameEnglish'
-     */
-    readonly chamberNameEnglish: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace MemberChamber {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplianceVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isComplianceVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberSince'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberSince: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MemberChamber {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberChamber, MemberChamber.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411SauFscCrosswalkEdge, Assoc9411SauFscCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberChamber.Props = keyof MemberChamber.Props,
-  > = $Osdk.Instance<MemberChamber, OPTIONS, K>;
+    K extends keyof Assoc9411SauFscCrosswalkEdge.Props = keyof Assoc9411SauFscCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411SauFscCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberChamber.Props = keyof MemberChamber.Props,
+    K extends keyof Assoc9411SauFscCrosswalkEdge.Props = keyof Assoc9411SauFscCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberChamber extends $ObjectTypeDefinition {
+export interface Assoc9411SauFscCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberChamber';
-  primaryKeyApiName: 'chamberId';
+  apiName: 'Assoc9411SauFscCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberChamber.ObjectSet;
-    props: MemberChamber.Props;
-    linksType: MemberChamber.Links;
-    strictProps: MemberChamber.StrictProps;
-    requiredProps: 'chamberId';
-    apiName: 'MemberChamber';
-    description: 'A Saudi chamber of commerce and industry that is a constituent member of the Federation of Saudi Chambers.';
-    displayName: 'Member Chamber';
+    objectSet: Assoc9411SauFscCrosswalkEdge.ObjectSet;
+    props: Assoc9411SauFscCrosswalkEdge.Props;
+    linksType: Assoc9411SauFscCrosswalkEdge.Links;
+    strictProps: Assoc9411SauFscCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411SauFscCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-SAU-FSC concepts to external registries.';
+    displayName: 'ASSOC-9411-SAU-FSC Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +160,42 @@ export interface MemberChamber extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<FscRegulatoryRule, true>;
-      isicClassifications: $ObjectMetadata.Link<IscClassification, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411SauFscConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'chamberId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChamberId'
+       *   display name: 'CanonicalTargetId'
        */
-      chamberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChamberNameArabic'
+       *   display name: 'ConceptNodeId'
        */
-      chamberNameArabic: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChamberNameEnglish'
-       */
-      chamberNameEnglish: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface MemberChamber extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplianceVerified'
+       *   display name: 'MappingRelation'
        */
-      isComplianceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'OntologyVerificationState'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberSince'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberSince: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'TargetConceptCode'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,23 @@ export interface MemberChamber extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberChamber';
+    rid: 'ri.Assoc9411SauFscCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'chamberId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberChamber = {
+export const Assoc9411SauFscCrosswalkEdge = {
   type: 'object',
-  apiName: 'MemberChamber',
+  apiName: 'Assoc9411SauFscCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'chamberId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberChamber',
+    rid: 'ri.Assoc9411SauFscCrosswalkEdge',
   },
-} satisfies MemberChamber & { internalDoNotUseMetadata: { rid: string } } as MemberChamber;
+} satisfies Assoc9411SauFscCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411SauFscCrosswalkEdge;

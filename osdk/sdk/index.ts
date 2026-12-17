@@ -1,22 +1,16 @@
-export {
-  flagRuleRevision,
-  publishRegulatoryRule,
-  recordAuditEntry,
-  registerMemberChamber,
-  verifyChamberCompliance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceObligation,
-  FscRegulatoryRule,
-  IscClassification,
-  MemberChamber,
-  RuleRevision,
+  Assoc9411SauFscConceptNode,
+  Assoc9411SauFscCrosswalkEdge,
+  Assoc9411SauFscReceipt,
+  Assoc9411SauFscSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
